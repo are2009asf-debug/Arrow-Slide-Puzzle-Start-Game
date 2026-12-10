@@ -1,0 +1,6 @@
+{
+  "name": "Frosty Arrows",
+  "description": "Winter arrow-maze puzzle game with all 6 Google AdMob ad placements and Android native bridge.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
