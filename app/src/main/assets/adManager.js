@@ -64,9 +64,9 @@
     }
 
     _applyNativeMenuOffset() {
-      const menuEl = typeof document !== 'undefined' ? document.getElementById('menu-screen') : null;
-      if (menuEl) {
-        menuEl.classList.toggle('has-native-ad', this.nativeAdVisible);
+      const homeEl = typeof document !== 'undefined' ? document.getElementById('home-screen') : null;
+      if (homeEl) {
+        homeEl.classList.toggle('has-native-ad', this.nativeAdVisible);
       }
     }
 
@@ -214,7 +214,7 @@
       return { shown: false };
     }
 
-    // BANNER AD — delegates to native AdView without simulated ad placeholders
+    // BANNER AD — delegates to real native AdView in Android; clean placeholder in desktop browser
     mountBanner(visible = true) {
       if (this.hasNativeBridge()) {
         const unitId = global.getAdUnitId('BANNER');
@@ -227,9 +227,36 @@
         } catch (e) {
           console.warn('Banner bridge error:', e);
         }
+        if (this.bannerContainer) {
+          this.bannerContainer.innerHTML = '';
+        }
+        return;
       }
-      if (this.bannerContainer) {
+
+      if (!this.bannerContainer) return;
+      if (!visible) {
         this.bannerContainer.innerHTML = '';
+        return;
+      }
+
+      this.bannerContainer.innerHTML = `
+        <div class="ad-banner-card" role="region" aria-label="Advertisement Space">
+          <div class="ad-banner-left">
+            <span class="ad-badge">AD</span>
+            <span class="ad-banner-icon" aria-hidden="true">➤</span>
+            <div class="ad-banner-text">
+              <div class="ad-banner-title">Arrow Puzzle: Tap Puzzle Games</div>
+              <div class="ad-banner-sub">Dedicated 60px Ad Placement · ${global.getAdUnitId('BANNER')}</div>
+            </div>
+          </div>
+          <button type="button" class="ad-banner-cta" data-banner-info>Ad Info</button>
+        </div>
+      `;
+      const cta = this.bannerContainer.querySelector('[data-banner-info]');
+      if (cta) {
+        cta.addEventListener('click', () => {
+          this.showToast('AdMob Banner reserved area (live in Android build).');
+        });
       }
     }
 

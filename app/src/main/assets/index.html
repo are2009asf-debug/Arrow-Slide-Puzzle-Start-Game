@@ -3,133 +3,236 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Frosty Arrows — Winter Arrow-Maze Puzzle</title>
+  <title>ARROW PUZZLE: TAP PUZZLE GAMES</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div id="snow-layer" aria-hidden="true"></div>
 
+  <!-- BRANDED LOADING SCREEN -->
+  <div id="loading-screen" class="loading-overlay" role="status" aria-label="Loading Arrow Puzzle: Tap Puzzle Games">
+    <div class="loading-card">
+      <div class="logo-badge logo-badge-lg" aria-hidden="true">
+        <svg viewBox="0 0 80 80" class="brand-logo-svg">
+          <defs>
+            <linearGradient id="logoGradLoad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#38BDF8" />
+              <stop offset="55%" stop-color="#818CF8" />
+              <stop offset="100%" stop-color="#C084FC" />
+            </linearGradient>
+          </defs>
+          <rect x="6" y="6" width="68" height="68" rx="20" fill="#0B1730" stroke="url(#logoGradLoad)" stroke-width="3" />
+          <path d="M20 50 L20 32 L38 32 L38 18" fill="none" stroke="#38BDF8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+          <polygon points="38,11 30,22 46,22" fill="#38BDF8" />
+          <path d="M34 58 L54 58 L54 38" fill="none" stroke="#C084FC" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+          <polygon points="62,58 51,50 51,66" fill="#FBBF24" />
+          <circle cx="24" cy="21" r="3" fill="#FBBF24" />
+        </svg>
+      </div>
+      <div class="loading-title">ARROW PUZZLE</div>
+      <div class="loading-subtitle">TAP PUZZLE GAMES</div>
+      <div class="loading-bar-track">
+        <div id="loading-progress-fill" class="loading-bar-fill"></div>
+      </div>
+      <div id="loading-status-text" class="loading-status">Preparing 10,000 levels...</div>
+    </div>
+  </div>
+
   <div id="app-shell">
-    <!-- MAIN MENU / LEVEL SELECT SCREEN -->
-    <main id="menu-screen" class="screen">
-      <header class="menu-header">
-        <button id="ad-inspector-btn" type="button" class="glass-pill" aria-label="Open AdMob Info">
-          <span>🛡️ AdMob</span>
+    <!-- REDESIGNED HOME SCREEN -->
+    <main id="home-screen" class="screen home-screen">
+      <header class="home-header">
+        <button id="home-coins-btn" type="button" class="coin-pill-btn" aria-label="Coins and Watch Ad">
+          <span>🪙 <span id="home-coins">120</span></span>
+          <span class="coin-plus-tag">+100 AD</span>
         </button>
-        <div class="menu-actions">
-          <button id="menu-spin-btn" type="button" class="glass-pill" aria-label="Spin Wheel">
-            <span>🎁 Spin Wheel</span>
+        <div class="home-actions">
+          <button id="home-daily-btn" type="button" class="glass-pill daily-pill-btn" aria-label="Daily Rewards">
+            <span>🎁 Daily</span>
+            <span id="daily-badge-dot" class="daily-dot hidden" aria-hidden="true"></span>
+          </button>
+          <button id="home-spin-btn" type="button" class="glass-pill" aria-label="Spin Wheel">
+            <span>🎡 Spin</span>
           </button>
           <button id="sound-toggle-btn" type="button" class="icon-btn" aria-label="Toggle Sound">🔊</button>
-          <button id="menu-coins-btn" type="button" class="coin-pill-btn" aria-label="Watch Ad for Coins">
-            <span>🪙 <span id="menu-coins">120</span></span>
-            <span class="coin-plus-tag">+100 AD</span>
-          </button>
+          <button id="home-settings-btn" type="button" class="icon-btn" aria-label="Open Settings">⚙️</button>
         </div>
       </header>
 
-      <section class="hero-banner">
-        <div>
-          <h1 class="hero-title">FROSTY ARROWS</h1>
-          <p class="hero-sub">10,000 frosty arrow mazes! Tap clear paths &amp; light the 3 pine stars.</p>
-        </div>
-        <svg class="hero-emblem" viewBox="0 0 64 64" aria-hidden="true">
-          <circle cx="32" cy="32" r="28" fill="rgba(15,39,68,0.72)" stroke="#7DD3FC" stroke-width="2" />
-          <path d="M18 38 L38 18 M38 18 L26 18 M38 18 L38 30" stroke="#FBBF24" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-          <circle cx="20" cy="46" r="3" fill="#EF4444" />
-          <circle cx="46" cy="44" r="2.5" fill="#38BDF8" />
-        </svg>
-      </section>
-
-      <div class="menu-scroll">
-        <section class="menu-progress-card" aria-label="Player Progress">
-          <div class="menu-progress-stats">
-            <div>
-              <div class="progress-stat-lbl">Levels Completed</div>
-              <div class="progress-stat-val"><span id="menu-completed-count">0</span> / 10,000</div>
-            </div>
-            <div>
-              <div class="progress-stat-lbl">Total Score</div>
-              <div class="progress-stat-val" id="menu-total-score">0</div>
-            </div>
+      <div class="home-scroll">
+        <section class="home-hero-card" aria-label="Game Title">
+          <div class="logo-badge" aria-hidden="true">
+            <svg viewBox="0 0 80 80" class="brand-logo-svg">
+              <defs>
+                <linearGradient id="logoGradHero" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#38BDF8" />
+                  <stop offset="55%" stop-color="#818CF8" />
+                  <stop offset="100%" stop-color="#C084FC" />
+                </linearGradient>
+              </defs>
+              <rect x="5" y="5" width="70" height="70" rx="20" fill="#0B1730" stroke="url(#logoGradHero)" stroke-width="3" />
+              <path d="M20 50 L20 32 L38 32 L38 18" fill="none" stroke="#38BDF8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+              <polygon points="38,11 30,22 46,22" fill="#38BDF8" />
+              <path d="M34 58 L54 58 L54 38" fill="none" stroke="#C084FC" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+              <polygon points="62,58 51,50 51,66" fill="#FBBF24" />
+              <circle cx="24" cy="21" r="3" fill="#FBBF24" />
+            </svg>
           </div>
-          <button id="menu-play-current-btn" type="button" class="btn btn-primary menu-play-cta">
-            ▶ Play Level <span id="menu-current-lvl">1</span>
+          <div class="home-hero-copy">
+            <div class="hero-kicker">OFFICIAL EDITION · 10,000 PUZZLES</div>
+            <h1 class="hero-title">ARROW PUZZLE</h1>
+            <div class="hero-tagline">TAP PUZZLE GAMES</div>
+          </div>
+        </section>
+
+        <section class="home-stats-grid" aria-label="Player Progress">
+          <div class="stat-tile">
+            <div class="stat-tile-lbl">Total Score</div>
+            <div class="stat-tile-val" id="home-total-score">0</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-tile-lbl">Completed</div>
+            <div class="stat-tile-val" id="home-completed-count">0</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-tile-lbl">Current Level</div>
+            <div class="stat-tile-val" id="home-current-lvl">1</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-tile-lbl">Total Levels</div>
+            <div class="stat-tile-val" id="home-total-levels">10,000</div>
+          </div>
+        </section>
+
+        <section class="home-cta-stack">
+          <button id="home-play-btn" type="button" class="btn btn-play-hero">
+            <span class="play-hero-main">▶ PLAY</span>
+            <span id="home-play-sub" class="play-hero-sub">Level 1 · Hard</span>
+          </button>
+          <button id="home-levels-btn" type="button" class="btn btn-all-levels">
+            <span>🗺️ ALL LEVELS</span>
+            <span class="all-levels-badge">1–10,000</span>
           </button>
         </section>
 
-        <div class="levels-toolbar">
-          <div class="section-label">10,000 Winter Mazes</div>
-          <div class="jump-row">
-            <input id="level-jump-input" class="jump-input" type="number" min="1" max="10000" placeholder="Lvl 1–10000" aria-label="Jump to level number" />
-            <button id="level-jump-btn" type="button" class="btn-ghost-sm">Go</button>
+        <section class="daily-section-card" aria-label="Daily Reward and Challenge">
+          <div class="daily-card-head">
+            <div>
+              <div class="daily-card-kicker">DAILY REWARD &amp; CHALLENGE</div>
+              <div id="home-daily-status" class="daily-card-title">Claim today’s bonus &amp; clear the daily puzzle!</div>
+            </div>
+            <span id="home-streak-pill" class="streak-pill">🔥 Day 1</span>
           </div>
-        </div>
-
-        <div class="pagination-row">
-          <button id="levels-prev-btn" type="button" class="btn-ghost-sm" aria-label="Previous Level Page">‹ Prev</button>
-          <span id="levels-page-label" class="page-label">Page 1 / 500 (1–20)</span>
-          <button id="levels-next-btn" type="button" class="btn-ghost-sm" aria-label="Next Level Page">Next ›</button>
-        </div>
-
-        <div id="levels-grid" class="levels-grid"></div>
+          <div class="daily-card-actions">
+            <button id="home-daily-reward-btn" type="button" class="btn btn-gold daily-action-btn">
+              🎁 Daily Reward
+            </button>
+            <button id="home-daily-challenge-btn" type="button" class="btn btn-icy daily-action-btn">
+              🌟 Daily Puzzle
+            </button>
+          </div>
+        </section>
       </div>
     </main>
 
-    <!-- GAMEPLAY SCREEN -->
-    <section id="play-screen" class="screen hidden">
+    <!-- DEDICATED UNIFIED LEVEL SELECTION SCREEN (10,000 LEVELS) -->
+    <section id="levels-screen" class="screen levels-screen hidden" aria-label="Level Selection">
+      <header class="levels-header">
+        <button id="levels-back-btn" type="button" class="icon-btn" aria-label="Back to Home">‹</button>
+        <div class="levels-header-center">
+          <div class="levels-header-title">ARROW PUZZLE</div>
+          <div class="levels-header-sub">TAP PUZZLE GAMES · 10,000 LEVELS</div>
+        </div>
+        <button id="levels-coins-btn" type="button" class="coin-pill-btn" aria-label="Coins">
+          <span>🪙 <span id="levels-coins">120</span></span>
+          <span class="coin-plus-tag">+AD</span>
+        </button>
+      </header>
+
+      <div class="levels-toolbar">
+        <div class="levels-summary-chip">
+          <span class="easy-dot"></span> Easy &amp; <span class="hard-dot"></span> Hard Mixed
+        </div>
+        <div class="jump-row">
+          <input id="level-jump-input" class="jump-input" type="number" min="1" max="10000" placeholder="Lvl 1–10000" aria-label="Search or jump to level number" />
+          <button id="level-jump-btn" type="button" class="btn-ghost-sm">Go</button>
+        </div>
+      </div>
+
+      <div class="pagination-row">
+        <button id="levels-prev-btn" type="button" class="btn-ghost-sm" aria-label="Previous Level Page">‹ Prev</button>
+        <span id="levels-page-label" class="page-label">Page 1 / 100 (1–100)</span>
+        <button id="levels-next-btn" type="button" class="btn-ghost-sm" aria-label="Next Level Page">Next ›</button>
+      </div>
+
+      <div class="levels-scroll">
+        <div id="levels-grid" class="levels-grid"></div>
+      </div>
+    </section>
+
+    <!-- GAMEPLAY SCREEN (Clean White Board) -->
+    <section id="play-screen" class="screen play-light hidden">
       <header class="hud-top">
         <div class="hud-row-1">
           <div class="hud-left">
-            <button id="hud-back-btn" type="button" class="icon-btn" aria-label="Back to Menu">←</button>
-            <div id="hud-level-badge" class="level-badge">LVL 1 · Frosty Grid</div>
-            <div id="hud-lives" class="lives-pill">♥ 5</div>
+            <button id="hud-back-btn" type="button" class="icon-btn light-icon-btn" aria-label="Back to Menu">‹</button>
+            <button id="hud-restart-btn" type="button" class="icon-btn light-icon-btn" aria-label="Restart Level">↻</button>
+            <button id="hud-pause-btn" type="button" class="icon-btn light-icon-btn" aria-label="Pause Game">⏸</button>
+          </div>
+          <div class="hud-center-title">
+            <div id="hud-difficulty-badge" class="gm-title-label">ARROW PUZZLE · HARD</div>
+            <div id="hud-lives" class="gm-hearts-row" aria-label="Lives Remaining">❤️❤️❤️</div>
           </div>
           <div class="hud-right">
-            <button id="hud-restart-btn" type="button" class="icon-btn" aria-label="Restart Level">↻</button>
-            <button id="hud-coins-btn" type="button" class="coin-pill-btn" aria-label="Coins and Watch Ad">
+            <button id="hud-coins-btn" type="button" class="coin-pill-btn light-coin-pill" aria-label="Coins and Watch Ad">
               <span>🪙 <span id="hud-coins">120</span></span>
               <span class="coin-plus-tag">+AD</span>
             </button>
           </div>
         </div>
 
-        <div class="hud-score-strip">
-          <span>Score: <strong id="hud-score">0</strong></span>
-          <span>Target: <strong id="hud-target">500</strong></span>
-          <span id="hud-combo-badge" class="combo-tag">Combo ×0</span>
-        </div>
-
-        <div class="progress-panel">
-          <span id="hud-progress-pct" class="progress-pct">0%</span>
-          <div class="progress-bar-wrap">
+        <div class="progress-panel light-progress-panel">
+          <span id="hud-level-badge" class="gm-lvl-chip">LVL 1</span>
+          <div class="progress-bar-wrap light-progress-wrap">
             <div id="hud-progress-fill" class="progress-bar-fill"></div>
           </div>
-          <div id="hud-stars" class="pine-stars-group"></div>
+          <span id="hud-progress-pct" class="progress-pct light-progress-pct">0%</span>
+          <div id="hud-stars" class="stars-group compact-stars"></div>
         </div>
       </header>
 
-      <div id="board-subtitle" class="board-subtitle">Tap unobstructed arrows to clear the ice!</div>
+      <div id="board-subtitle" class="board-subtitle light-board-sub">ARROW PUZZLE: TAP PUZZLE GAMES · Tap clear arrows!</div>
 
-      <div class="board-stage">
-        <div class="board-frame">
-          <svg id="maze-svg" role="img" aria-label="Arrow Maze Puzzle Board"></svg>
+      <div class="board-stage light-board-stage">
+        <div class="board-frame light-board-frame">
+          <svg id="maze-svg" role="img" aria-label="Arrow Puzzle Board"></svg>
+          <div id="board-fx-layer" class="board-fx-layer" aria-hidden="true"></div>
+        </div>
+        <div id="board-counter-pill" class="board-counter-pill" aria-label="Arrows Cleared">
+          <span id="board-cleared-count">0</span>
+          <span id="board-shape-emoji" aria-hidden="true">➤</span>
         </div>
       </div>
 
+      <div class="hud-meta-strip">
+        <span>Score: <strong id="hud-score">0</strong></span>
+        <span>Target: <strong id="hud-target">500</strong></span>
+        <span id="hud-combo-badge" class="combo-tag light-combo-tag">Combo ×0</span>
+      </div>
+
       <div class="boosters-row">
-        <button id="booster-hint-btn" type="button" class="booster-btn" aria-label="Hint Booster (Watch Ad)">
-          <span class="booster-ad-pill">AD</span>
+        <button id="booster-hint-btn" type="button" class="booster-btn light-booster-btn" aria-label="Watch Ad for Hint">
+          <span class="booster-ad-pill">🎬 AD</span>
           <span class="booster-icon" aria-hidden="true">💡</span>
           <span class="booster-label">Hint</span>
         </button>
-        <button id="booster-undo-btn" type="button" class="booster-btn" aria-label="Undo Booster (Watch Ad)">
-          <span class="booster-ad-pill">AD</span>
+        <button id="booster-undo-btn" type="button" class="booster-btn light-booster-btn" aria-label="Watch Ad for Undo">
+          <span class="booster-ad-pill">🎬 AD</span>
           <span class="booster-icon" aria-hidden="true">↩️</span>
           <span class="booster-label">Undo</span>
         </button>
-        <button id="booster-blast-btn" type="button" class="booster-btn" aria-label="Blast Path Booster (Watch Ad)">
-          <span class="booster-ad-pill">AD</span>
+        <button id="booster-blast-btn" type="button" class="booster-btn light-booster-btn" aria-label="Watch Ad for Blast Path">
+          <span class="booster-ad-pill">🎬 AD</span>
           <span class="booster-icon" aria-hidden="true">❄️</span>
           <span class="booster-label">Blast Path</span>
         </button>

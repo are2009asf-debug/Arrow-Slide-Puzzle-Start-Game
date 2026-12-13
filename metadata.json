@@ -1,6 +1,6 @@
 {
-  "name": "Frosty Arrows",
-  "description": "Winter arrow-maze puzzle game with all 6 Google AdMob ad placements and Android native bridge.",
+  "name": "Arrow Puzzle: Tap Puzzle Games",
+  "description": "Arrow Puzzle: Tap Puzzle Games — 10,000-level logic arrow-maze puzzle game with mixed Easy & Hard challenges, daily rewards, and Google AdMob.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

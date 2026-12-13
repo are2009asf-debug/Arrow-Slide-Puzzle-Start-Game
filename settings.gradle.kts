@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "Frosty Arrows"
+rootProject.name = "Arrow Puzzle - Tap Puzzle Games"
 
 include(":app")
